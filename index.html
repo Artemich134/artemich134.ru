@@ -224,7 +224,7 @@ body{
 }
 /* Detailed static crystal snowflakes; no falling particles or animation. */
 body:before,body:after{
- content:"";position:fixed;inset:0;pointer-events:none;z-index:80;
+ content:"";position:absolute;inset:0;pointer-events:none;z-index: 0;
  background-repeat:repeat;
  background-size:240px 240px;
  background-position:12px 8px;
@@ -385,6 +385,15 @@ body.game-fullscreen #gamePage #controlHint,
   }
 }
 
+
+/* Scroll performance improvements */
+body{position:relative}
+body:before,body:after{contain:paint;will-change:auto}
+@media (hover:none){
+ button:hover,.navbtn:hover,.smallbtn:hover,.start:hover{
+  filter:none;transform:none;box-shadow:inherit;
+ }
+}
 </style>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
@@ -806,8 +815,8 @@ document.querySelectorAll('[data-pattern]').forEach(b=>b.addEventListener('click
 document.querySelectorAll('[data-bg]').forEach(b=>b.addEventListener('click',()=>buyOrSelectArena(b.dataset.bg)));
 saveShop();refreshShop();unlockCosmeticsForRun('bounce',bestScore);unlockCosmeticsForRun('defense',defenseBest);refreshCosmeticShop();
 
-const ball={x:180,y:180,r:13,vx:3.7,vy:2.8};
-const player={x:0,y:0,size:46,targetX:0,targetY:0,vx:0,vy:0};
+const ball={x:180,y:180,r:18,vx:3.7,vy:2.8};
+const player={x:0,y:0,size:60,targetX:0,targetY:0,vx:0,vy:0};
 let W=800,H=560,dpr=1,starEffects=[],shakeTime=0,shakePower=0;
 let clouds=[];
 function resetClouds(){clouds=[{x:W*.12,y:H*.18,s:1.05},{x:W*.48,y:H*.34,s:.78},{x:W*.82,y:H*.16,s:1.2},{x:W*1.12,y:H*.48,s:.9}];}
@@ -1433,7 +1442,7 @@ function loop(t){
    const drag=Math.pow(.9995,step);ball.vx*=drag;ball.vy*=drag;
    const speed=Math.hypot(ball.vx,ball.vy);if(speed<.55){ball.vx*=1.008;ball.vy*=1.008;}
    const newSpeed=Math.hypot(ball.vx,ball.vy);
-   const speedLimit=8;if(newSpeed>speedLimit){ball.vx*=speedLimit/newSpeed;ball.vy*=speedLimit/newSpeed;}
+   const speedLimit=8.16;if(newSpeed>speedLimit){ball.vx*=speedLimit/newSpeed;ball.vy*=speedLimit/newSpeed;}
    wrapBall(t);
    if(!pendingTeleport){
     // Obstacles are resolved before the paddle so a sustained paddle contact
